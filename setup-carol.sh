@@ -10,7 +10,7 @@
 
 set -u
 
-REPO_URL="https://github.com/SEU-USUARIO/von-neumann-study-atlas.git"
+REPO_URL="https://github.com/caiodnh/von-neumann-study-atlas.git"
 CLONE_DIR="von-neumann-study-atlas"
 
 hr() { printf '\n\033[1;33m──────────────────────────────────────────────\033[0m\n\n'; }
