@@ -1,0 +1,45 @@
+name: Deploy
+
+# Builds the atlas and publishes dist/ to the public repository
+# caiodnh/von-neumann-algebras, which serves it via GitHub Pages at
+# https://caiodnh.github.io/von-neumann-algebras
+#
+# The private repo's GITHUB_TOKEN cannot write to another repo, so a
+# deploy key (SSH) scoped to the public repo is stored as DEPLOY_KEY.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          BASE_PREFIX: '1'
+
+      - name: Publish to the public Pages repository
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.DEPLOY_KEY }}
+          external_repository: caiodnh/von-neumann-algebras
+          publish_branch: gh-pages
+          publish_dir: ./dist
+          force_orphan: true
+          user_name: 'atlas-deploy'
+          user_email: 'deploy@atlas.local'
+          commit_message: 'Publish atlas build from ${{ github.sha }}'
