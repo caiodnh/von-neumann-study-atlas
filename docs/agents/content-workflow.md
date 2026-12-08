@@ -17,9 +17,9 @@ How this site grows: the per-session loop, the references policy, and the gotcha
 3. **Write or upgrade the wiki entry**: new entry in `src/content/wiki/` with frontmatter `title`, `subtitle`, `section` (`foundations` | `index-theory` | `connections` | `people`), `order`. **Inserting a page means renumbering `order` of every later entry** — reading order drives the wiki's prev/next navigation.
 4. **Turn the queue**: flip the studied topic's `status` from `queued` to `done`, promote the next `queued` to `active`, and in the `done` file list the `links` to what was born from it (the wiki entry and/or post). New ideas for future sessions enter as new `queued` files with a `why`.
 5. **Build as the verification**: `npm run build` must pass; grep `class="katex` in the built pages to confirm LaTeX compiled (an unrendered `$` formula is a silent failure).
-6. **Commit**: `git add -A && git commit -m "Lesson: <what>"` (or "Session: …"). One commit per session.
+6. **Sync and commit**: `git pull` (both collaborators share the private GitHub remote now — see ADR-0003), then `git add -A && git commit -m "Lesson: <what>"` (or "Session: …") and `git push`. One commit per session.
 
-Completion criterion for the loop: build green, KaTeX compiled in every touched page, queue statuses consistent with what was studied, everything committed.
+Completion criterion for the loop: build green, KaTeX compiled in every touched page, queue statuses consistent with what was studied, everything committed **and pushed**.
 
 ## The references policy
 
@@ -52,5 +52,5 @@ Rules:
 - **KaTeX in `.astro` templates**: `katex.renderToString()` output must be injected with `set:html`. Plain interpolation `{formula}` escapes the HTML — raw tags appear on the page (this already bit us).
 - **`sharp` is required**: Astro's build needs the `sharp` package even though the site ships no images.
 - **Offline builds**: fonts are self-hosted via Fontsource (`@fontsource/eb-garamond`, `@fontsource/inter`); KaTeX CSS comes from the npm package. The site builds and renders fully offline — keep it that way.
-- **Local-first**: git is local-only, no remote. Do not add remotes, CI, or deploy steps without being asked.
+- **Shared remote**: the repo has a private GitHub remote (ADR-0003). The session loop ends with `git pull` → commit → `git push`. Do not add CI or deploy steps without being asked.
 - **Language split**: site content in English; conversations with the user in Portuguese. Keep the split.

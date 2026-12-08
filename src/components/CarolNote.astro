@@ -34,6 +34,33 @@
     convenções sozinho (referências, build, commit). Pra ver o site localmente:
     <code>npm run dev</code> → <code>localhost:4321</code>.
   </p>
+
+  <div class="box-sub">
+    <h3>📦 Pondo o site na sua máquina</h3>
+    <p>
+      Precisa de <strong>Node.js</strong> (versão 18 ou maior) e <strong>git</strong>. Depois:
+    </p>
+    <pre><code>git clone https://github.com/&lt;donos-do-repo&gt;/von-neumann-study-atlas.git
+cd von-neumann-study-atlas
+npm install
+npm run dev</code></pre>
+    <p>
+      O site abre em <code>localhost:4321</code>. Se seu computador não tem Node, peça à sua LLM:
+      <em>“install Node.js on my machine”</em> — ou rode o script <code>setup-carol.sh</code> que vem no repositório,
+      que faz tudo sozinho.
+    </p>
+  </div>
+
+  <div class="box-sub">
+    <h3>🌿 Regras de ouro do git</h3>
+    <ul>
+      <li><strong><code>git pull</code> antes de começar</strong> qualquer sessão de estudo;</li>
+      <li><strong>um commit por sessão</strong> — a LLM faz isso pra você no fim (<code>git add -A &amp;&amp; git commit</code>);</li>
+      <li><strong><code>git push</code></strong> quando terminar;</li>
+      <li>nunca mexa em <code>node_modules/</code> ou <code>dist/</code> — são gerados, o <code>.gitignore</code> cuida deles;</li>
+      <li>se um <code>git pull</code> reclamar de conflito: <strong>é trabalho da LLM resolver</strong>, não seu. 😄</li>
+    </ul>
+  </div>
 </div>
 
 <style>
@@ -101,5 +128,34 @@
     border-radius: 3px;
     padding: 0.1em 0.4em;
     color: var(--gold-bright);
+  }
+
+  .box-sub {
+    border-top: 1px solid rgba(217, 180, 91, 0.25);
+    margin-top: 1.4rem;
+    padding-top: 1.1rem;
+  }
+
+  .box-sub h3 {
+    font-size: 1.15rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .carol-note pre {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.9rem 1.1rem;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin: 0 0 0.9rem;
+  }
+
+  .carol-note pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text);
   }
 </style>
