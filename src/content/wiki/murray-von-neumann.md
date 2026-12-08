@@ -48,3 +48,21 @@ This trace is the noncommutative Haar measure: it lets us average, take dimensio
 ## Connes's contribution
 
 Alain Connes classified the injective factors (1976): every injective factor is hyperfinite. His 1981–85 work organized type $\mathrm{III}$ factors into subclasses ($\mathrm{III}_\lambda$, $0\le\lambda\le 1$) via the flow of weights, and introduced invariants (the $\mathrm{S}$-invariant, $\tau$-invariant) that shaped the modern classification program.
+
+## References
+
+### On Wikipedia
+
+- [Von Neumann algebra](https://en.wikipedia.org/wiki/Von_Neumann_algebra) — includes the type classification
+- [Factor (mathematics)](https://en.wikipedia.org/wiki/Factor#Mathematics)
+- [Hyperfinite type II factor](https://en.wikipedia.org/wiki/Hyperfinite_type_II_factor)
+- [Tomita–Takesaki theory](https://en.wikipedia.org/wiki/Tomita%E2%80%93Takesaki_theory)
+- [Alain Connes](https://en.wikipedia.org/wiki/Alain_Connes), [John von Neumann](https://en.wikipedia.org/wiki/John_von_Neumann), [Francis Joseph Murray](https://en.wikipedia.org/wiki/Francis_Joseph_Murray), [Jacques Dixmier](https://en.wikipedia.org/wiki/Jacques_Dixmier)
+
+### Books
+
+- **V. S. Sunder**, *An Invitation to von Neumann Algebras* (Springer GTM 127, 1987) — short, rigorous, the best first book
+- **R. V. Kadison & J. R. Ringrose**, *Fundamentals of the Theory of Operator Algebras*, vols. I–II (Academic Press / AMS) — the encyclopedic standard
+- **M. Takesaki**, *Theory of Operator Algebras I* (Springer, 1979/2002) — the professional reference, incl. modular theory
+- **J. Dixmier**, *Von Neumann Algebras* (North-Holland, 1981) — the classic French school treatise
+- **S. Sakai**, *C*-Algebras and W*-Algebras* (Springer, 1971) — the predual approach

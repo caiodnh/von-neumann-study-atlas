@@ -62,3 +62,18 @@ which is how the root-of-unity spectrum $\{4\cos^2(\pi/n)\}$ emerges — the sam
 ## Why it was revolutionary
 
 The index theorem gave the first **analytically visible discrete invariant** beyond dimension, and the tower construction produced the **Jones polynomial** (1984) — a new invariant of knots that led to a Fields Medal (1990) and to the modern theory of quantum invariants. A result about subfactors reshaped low-dimensional topology.
+
+## References
+
+### On Wikipedia
+
+- [Subfactor](https://en.wikipedia.org/wiki/Subfactor) — the index theorem is covered here in detail
+- [Temperley–Lieb algebra](https://en.wikipedia.org/wiki/Temperley%E2%80%93Lieb_algebra)
+- [Jones polynomial](https://en.wikipedia.org/wiki/Jones_polynomial)
+- [Vaughan Jones](https://en.wikipedia.org/wiki/Vaughan_Jones) — biography and Fields Medal context
+
+### Books & papers
+
+- **V. F. R. Jones**, *Index for subfactors*, Invent. Math. **72** (1983), 1–25 — the original paper
+- **V. F. R. Jones & V. S. Sunder**, *Introduction to Subfactors* (Cambridge LMS 152, 1997) — the gentlest entry point
+- **F. Goodman, P. de la Harpe & V. F. R. Jones**, *Coxeter Graphs and Towers of Algebras* (Springer, MSRI 14, 1989)

@@ -34,3 +34,21 @@ order: 6
 ## Timeline in one breath
 
 1936 factors → 1983 index theorem → 1984 Jones polynomial → 1980s–90s standard invariant & $A$–$D$–$E$ → 1999 planar algebras → 2000s fusion categories & Popa rigidity → today: the search for the complete atlas of finite-index inclusions.
+
+## References
+
+### On Wikipedia (biographies)
+
+- [John von Neumann](https://en.wikipedia.org/wiki/John_von_Neumann)
+- [Francis Joseph Murray](https://en.wikipedia.org/wiki/Francis_Joseph_Murray)
+- [Jacques Dixmier](https://en.wikipedia.org/wiki/Jacques_Dixmier)
+- [Alain Connes](https://en.wikipedia.org/wiki/Alain_Connes)
+- [Masamichi Takesaki](https://en.wikipedia.org/wiki/Masamichi_Takesaki)
+- [Vaughan Jones](https://en.wikipedia.org/wiki/Vaughan_Jones)
+- [Uffe Haagerup](https://en.wikipedia.org/wiki/Uffe_Haagerup)
+- [Sorin Popa](https://en.wikipedia.org/wiki/Sorin_Popa)
+- [Stefaan Vaes](https://en.wikipedia.org/wiki/Stefaan_Vaes)
+- [Pavel Etingof](https://en.wikipedia.org/wiki/Pavel_Etingof)
+- Adrian Ocneanu is documented on Wikipedia via his sculpture: [Octacube](https://en.wikipedia.org/wiki/Octacube_(sculpture)) — his mathematical articles are in the journals
+
+*People without Wikipedia biographies as of this writing: Dietmar Bisch, Michael Asaeda, Dmitri Nikshych, Victor Ostrik, James Tener, Zhengwei Liu — worth checking again as the field's pages grow.*

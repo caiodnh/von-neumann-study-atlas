@@ -9,7 +9,7 @@ The theory of finite factors and subfactors is, in a precise sense, the analogue
 
 ## The correspondence
 
-| Finite groups | Von Neumann algebras |
+| Pair of groups | Pair of factors |
 | --- | --- |
 | Finite group $G$ | Factor $M$ (a von Neumann algebra with trivial center $Z(M)=\mathbb{C}$) |
 | Representation $\rho:G\to U(V)$, $\dim V<\infty$ | Representation of $M$ on a Hilbert space $H$, via normal $*$-homomorphisms |
@@ -40,3 +40,20 @@ $$
 $$
 
 obeys an exact quantization condition — the subfactor analogue of Lagrange's theorem — and the proof came with an invariant (the Jones tower, then the Jones polynomial) that revolutionized low-dimensional topology. See [The Jones Index](/wiki/jones-index/) and [Subfactors & the Standard Invariant](/wiki/subfactors-standard-invariant/).
+
+## References
+
+### On Wikipedia
+
+- [Von Neumann algebra](https://en.wikipedia.org/wiki/Von_Neumann_algebra)
+- [Subfactor](https://en.wikipedia.org/wiki/Subfactor)
+- [Factor (mathematics)](https://en.wikipedia.org/wiki/Factor#Mathematics)
+- [Operator algebra](https://en.wikipedia.org/wiki/Operator_algebra)
+- [Hyperfinite type II factor](https://en.wikipedia.org/wiki/Hyperfinite_type_II_factor)
+
+### Books
+
+- **V. S. Sunder**, *An Invitation to von Neumann Algebras* (Springer GTM 127, 1987) — the best first contact with factors and traces
+- **R. V. Kadison & J. R. Ringrose**, *Fundamentals of the Theory of Operator Algebras*, vols. I–II (Academic Press / AMS, 1983–86) — thorough, with exercises
+- **M. Takesaki**, *Theory of Operator Algebras I* (Springer, 2002) — the professional reference
+- **K. R. Davidson**, *C*-Algebras by Example* (Fields Institute, 1996) — helpful for context between $C^*$ and $W^*$ worlds

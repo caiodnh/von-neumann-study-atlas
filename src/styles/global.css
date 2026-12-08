@@ -558,6 +558,16 @@ main {
   overflow-y: hidden;
 }
 
+/* external links get a subtle departure arrow */
+.prose a[href^='http']::after,
+.reveal a[href^='http']::after {
+  content: ' ↗';
+  font-size: 0.72em;
+  vertical-align: super;
+  color: var(--faint);
+  margin-left: 0.05em;
+}
+
 /* ---------- page footer nav (prev/next, back links) ---------- */
 
 .page-end {

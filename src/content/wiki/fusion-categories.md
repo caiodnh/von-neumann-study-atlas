@@ -37,3 +37,20 @@ The same fusion categories appear as:
 ## Reading the boundary
 
 The frontier questions — which fusion categories exist at a given index? which inclusions have property standardness (Popa)? when is the intermediate lattice "rigid"? — are exactly the points where the finite-group dictionary runs out and the theory becomes its own subject.
+
+## References
+
+### On Wikipedia
+
+- [Fusion category](https://en.wikipedia.org/wiki/Fusion_category)
+- [Anyon](https://en.wikipedia.org/wiki/Anyon)
+- [Quantum group](https://en.wikipedia.org/wiki/Quantum_group)
+- [Topological quantum field theory](https://en.wikipedia.org/wiki/Topological_quantum_field_theory)
+- [Conformal field theory](https://en.wikipedia.org/wiki/Conformal_field_theory)
+- [Pavel Etingof](https://en.wikipedia.org/wiki/Pavel_Etingof)
+
+### Books
+
+- **P. Etingof, S. Gelaki, D. Nikshych & V. Ostrik**, *Tensor Categories* (AMS Mathematical Surveys & Monographs 155, 2015) — the standard modern text, free on the AMS site
+- **D. E. Evans & Y. Kawahigashi**, *Quantum Symmetries on Operator Algebras* (Oxford, 1998) — subfactors ↔ CFT/quantum groups in one volume
+- **V. Turaev**, *Quantum Invariants of Knots and 3-Manifolds* (de Gruyter, 1994) — the TQFT side
