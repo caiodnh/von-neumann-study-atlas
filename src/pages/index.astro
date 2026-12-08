@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import katex from 'katex';
+import CarolNote from '../components/CarolNote.astro';
 
 const wiki = (await getCollection('wiki')).sort((a, b) => a.data.order - b.data.order);
 
@@ -53,6 +54,10 @@ const fmtDate = (d: Date) =>
       <div set:html={formula} />
       <p class="caption label">Jones index theorem — Lagrange's theorem for subfactors</p>
     </div>
+  </section>
+
+  <section class="shell">
+    <CarolNote />
   </section>
 
   <section class="section shell-wide">

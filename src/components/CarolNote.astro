@@ -1,0 +1,105 @@
+---
+// TEMPORARY: a personal welcome note for Carol on the homepage.
+// To remove: delete this file and the import in src/pages/index.astro.
+---
+
+<div class="carol-note">
+  <div class="note-chip">A note for Carol · temporary</div>
+
+  <h2>Oi, Carol! 👋</h2>
+
+  <p>
+    Esse site é o <strong>nosso atlas de estudos</strong> sobre álgebras de von Neumann — fatores,
+    subfatores, índice de Jones, categorias de fusão. Ele se sustenta em três partes:
+  </p>
+
+  <ul>
+    <li><strong>Wiki</strong> — o atlas: páginas refinadas e estáveis, cada uma com referências verificadas;</li>
+    <li><strong>Blog</strong> — o diário: um post por sessão de estudo, contando o que descobrimos;</li>
+    <li><strong>Next</strong> — a fila: os tópicos que vamos estudar a seguir.</li>
+  </ul>
+
+  <p>
+    <strong>Como mexer nele:</strong> fale com a sua LLM preferida em linguagem natural. Exemplos:
+  </p>
+
+  <ul class="examples">
+    <li>“Add a post about today's session on Temperley–Lieb”</li>
+    <li>“Promote planar algebras to active in the queue”</li>
+    <li>“Fix the formula on the Jones index page”</li>
+  </ul>
+
+  <p>
+    O agente lê <code>AGENTS.md</code> → <code>docs/agents/content-workflow.md</code> e segue as
+    convenções sozinho (referências, build, commit). Pra ver o site localmente:
+    <code>npm run dev</code> → <code>localhost:4321</code>.
+  </p>
+</div>
+
+<style>
+  .carol-note {
+    max-width: 46rem;
+    margin: 0 auto 1rem;
+    padding: 1.6rem 1.9rem;
+    border: 1px solid rgba(217, 180, 91, 0.45);
+    border-radius: 4px;
+    background:
+      linear-gradient(180deg, rgba(217, 180, 91, 0.06), transparent 70%),
+      linear-gradient(180deg, var(--panel), var(--bg-2));
+    box-shadow: 0 24px 60px -35px rgba(0, 0, 0, 0.95);
+  }
+
+  .note-chip {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px dashed rgba(217, 180, 91, 0.5);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .carol-note h2 {
+    font-size: 1.7rem;
+    margin: 0 0 0.7rem;
+  }
+
+  .carol-note p {
+    margin: 0 0 0.9rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
+  .carol-note ul {
+    margin: 0 0 0.9rem;
+    padding-left: 1.3rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .carol-note li::marker {
+    color: var(--gold);
+  }
+
+  .carol-note .examples li {
+    font-style: italic;
+    color: var(--gold-bright);
+    margin-bottom: 0.35rem;
+  }
+
+  .carol-note code {
+    font-family: ui-monospace, 'Cascadia Code', 'Menlo', monospace;
+    font-size: 0.85em;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.1em 0.4em;
+    color: var(--gold-bright);
+  }
+</style>
