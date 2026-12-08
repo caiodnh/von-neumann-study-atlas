@@ -27,6 +27,18 @@ A thematic label on a **Post** (e.g. `subfactors`, `ii1-factors`), used for chro
 **Ship's log**:
 The informal name of the blog — the chronological record, in contrast to the atlas (**wiki**).
 
+**Queue**:
+The topics collection (`src/content/topics/`) — the living steering list of what to study next. Each topic carries a `status` (**active**, **queued**, **done**); the queue is reworked every **Study session**.
+_Avoid_: backlog, roadmap
+
+**References section**:
+The mandatory final section of every **Wiki entry**: an *On Wikipedia* block and a *Books & papers* block. See `docs/agents/content-workflow.md` for the full policy.
+_Avoid_: bibliography (reserved for the master page)
+
+**Verified link**:
+A Wikipedia link checked against the MediaWiki API before being cited. A title flagged missing gets no link — the nearest existing page is used and the gap is noted.
+_Avoid_: checked link
+
 ### Mathematics (the domain being studied)
 
 **Factor**:
