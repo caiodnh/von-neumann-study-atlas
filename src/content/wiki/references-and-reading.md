@@ -2,7 +2,7 @@
 title: References & Reading
 subtitle: The bibliography of the atlas — books by track, and the Wikipedia index
 section: connections
-order: 8
+order: 9
 ---
 
 This is the master bibliography. Books are organized as *reading tracks* — start where your current session lives, not at the beginning. Every book here is a standard in the field; the annotations say **why** it's on the list.

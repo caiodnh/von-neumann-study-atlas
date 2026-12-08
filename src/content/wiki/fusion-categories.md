@@ -2,7 +2,7 @@
 title: Fusion Categories & Connections
 subtitle: Where subfactors meet TQFT, conformal field theory and quantum physics
 section: connections
-order: 6
+order: 7
 ---
 
 ## From an inclusion to a tensor category
