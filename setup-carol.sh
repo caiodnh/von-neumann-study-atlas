@@ -5,6 +5,7 @@
 # Run it:  bash setup-carol.sh
 # It walks you through: Node.js → git → clone → npm install → dev server.
 # It is safe to re-run: every step is skipped if already done.
+# No GitHub account is needed — the repository is public (for now).
 # Have your LLM nearby and show it anything you don't understand.
 # ============================================================
 
@@ -92,7 +93,7 @@ if ! git config --global user.email >/dev/null 2>&1; then
 fi
 
 # ------------------------------------------------------------
-# Step 3 — clone
+# Step 3 — clone (no GitHub account needed: the repo is public)
 # ------------------------------------------------------------
 hr
 say "Passo 3 de 4 — clonar o repositório"
@@ -101,19 +102,17 @@ if [ -d "$CLONE_DIR/.git" ]; then
   ok "Diretório '$CLONE_DIR' já existe e é um clone — pulando."
   cd "$CLONE_DIR" || exit 1
 else
-  if [ -n "${GITHUB_TOKEN:-}" ]; then
-    git clone "https://${GITHUB_TOKEN}@${REPO_URL#https://}" \
-      || { warn "Falhou o clone — mostre o erro para a sua LLM."; exit 1; }
-  else
-    warn "Vou clonar de: $REPO_URL"
-    printf '   (Se pedir usuário/senha: o usuário é o seu login do GitHub;\n'
-    printf '    a senha é um Personal Access Token — peça ao dono do repo ou\n'
-    printf '    gere em https://github.com/settings/tokens — com permissão "repo".)\n\n'
-    git clone "$REPO_URL" \
-      || { warn "Falhou o clone — mostre o erro para a sua LLM."; exit 1; }
-  fi
+  warn "Vou clonar de: $REPO_URL"
+  printf '   (Repositório público: não precisa de conta nem de senha para clonar.)\n\n'
+  git clone "$REPO_URL" \
+    || { warn "Falhou o clone — mostre o erro para a sua LLM."; exit 1; }
   ok "Clonado."
   cd "$CLONE_DIR" || exit 1
+  warn "Nota: clonar e editar não exigem conta no GitHub. Para PUBLICAR suas"
+  printf '   contribuições de volta (git push), você vai precisar de uma conta —\n'
+  printf '   quando quiser, crie em https://github.com/signup (3 min) e avise o Seno,\n'
+  printf '   que te convida para o repositório. Até lá, seus commits ficam salvos aqui\n'
+  printf '   na sua máquina e sobem todos de uma vez depois.\n'
 fi
 
 # ------------------------------------------------------------

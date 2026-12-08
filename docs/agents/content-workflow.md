@@ -52,5 +52,5 @@ Rules:
 - **KaTeX in `.astro` templates**: `katex.renderToString()` output must be injected with `set:html`. Plain interpolation `{formula}` escapes the HTML — raw tags appear on the page (this already bit us).
 - **`sharp` is required**: Astro's build needs the `sharp` package even though the site ships no images.
 - **Offline builds**: fonts are self-hosted via Fontsource (`@fontsource/eb-garamond`, `@fontsource/inter`); KaTeX CSS comes from the npm package. The site builds and renders fully offline — keep it that way.
-- **Shared remote**: the repo has a private GitHub remote (ADR-0003). The session loop ends with `git pull` → commit → `git push`. Do not add CI or deploy steps without being asked.
+- **Shared remote**: the repo has a GitHub remote (ADR-0003) and is currently in a **temporary public window** (ADR-0005) so the second collaborator can clone without an account — it will revert to private once she is onboarded. The session loop ends with `git pull` → commit → `git push`. Do not add CI or deploy steps without being asked.
 - **Language split**: site content in English; conversations with the user in Portuguese. Keep the split.
