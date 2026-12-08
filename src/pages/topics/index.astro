@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const topics = await getCollection('topics');
+const active = topics.filter((t) => t.data.status === 'active');
+const queued = topics
+  .filter((t) => t.data.status === 'queued')
+  .sort((a, b) => a.data.added.valueOf() - b.data.added.valueOf());
+const done = topics
+  .filter((t) => t.data.status === 'done')
+  .sort((a, b) => b.data.added.valueOf() - a.data.added.valueOf());
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+---
+
+<BaseLayout
+  title="Next Topics — Von Neumann Algebras: A Study Atlas"
+  description="The living queue of topics for upcoming study sessions — always changing, one session at a time."
+>
+  <div class="shell prose" style="padding-top: 4rem;">
+    <p class="label kicker">Next topics</p>
+    <h1 style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.2em;">The queue</h1>
+    <p class="subtitle">
+      What we study next — a living list, reworked after every session. Active first, then the queue,
+      then what is already covered.
+    </p>
+
+    {
+      active.length > 0 && (
+        <div class="group">
+          <span class="label">Active</span>
+          <div class="card-grid stagger">
+            {active.map((t) => (
+              <div class="card reveal">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                  <span class="status-chip active">Active now</span>
+                  <span style="font-family: var(--sans); font-size: 0.7rem; color: var(--faint);">{fmtDate(t.data.added)}</span>
+                </div>
+                <h3>{t.data.title}</h3>
+                <p>{t.data.why}</p>
+                <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.9rem;">
+                  {t.data.links.map((l) => (
+                    <a class="chip" href={l.href}>{l.label}</a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    {
+      queued.length > 0 && (
+        <div class="group">
+          <span class="label">Queued — {queued.length}</span>
+          <div class="post-list stagger">
+            {queued.map((t) => (
+              <div class="post-row reveal" style="border-bottom: 1px solid rgba(35,42,60,0.7);">
+                <div class="post-meta">
+                  <span class="status-chip queued">Queued</span>
+                  <span>{fmtDate(t.data.added)}</span>
+                </div>
+                <h3>{t.data.title}</h3>
+                <p class="desc">{t.data.why}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    {
+      done.length > 0 && (
+        <div class="group">
+          <span class="label">Covered</span>
+          <div class="post-list">
+            {done.map((t) => (
+              <div class="post-row">
+                <div class="post-meta">
+                  <span class="status-chip done">✓ Covered</span>
+                  <span>{fmtDate(t.data.added)}</span>
+                </div>
+                <h3>{t.data.title}</h3>
+                <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.4rem;">
+                  {t.data.links.map((l) => (
+                    <a class="chip" href={l.href}>{l.label}</a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    <div class="page-end">
+      <a href="/">← Home</a>
+      <a href="/blog/">The ship's log →</a>
+    </div>
+  </div>
+</BaseLayout>

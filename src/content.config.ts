@@ -21,4 +21,15 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { wiki, blog };
+const topics = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/topics' }),
+  schema: z.object({
+    title: z.string(),
+    why: z.string(),
+    status: z.enum(['active', 'queued', 'done']),
+    links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    added: z.coerce.date(),
+  }),
+});
+
+export const collections = { wiki, blog, topics };
