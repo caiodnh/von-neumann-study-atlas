@@ -2,7 +2,7 @@
 title: Subfactors & the Standard Invariant
 subtitle: Intermediate lattices, principal graphs, and the character table of an inclusion
 section: index-theory
-order: 4
+order: 5
 ---
 
 ## Inclusions as the fundamental object

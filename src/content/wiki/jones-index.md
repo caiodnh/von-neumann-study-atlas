@@ -2,7 +2,7 @@
 title: The Jones Index
 subtitle: Lagrange's theorem for subfactors, and where $\sqrt{5}$ comes from
 section: index-theory
-order: 3
+order: 4
 ---
 
 ## The statement

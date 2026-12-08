@@ -2,7 +2,7 @@
 title: People & History
 subtitle: Who built this theory, and when
 section: people
-order: 6
+order: 7
 ---
 
 ## The founders (1930s–40s)
