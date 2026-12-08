@@ -1,0 +1,98 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import katex from 'katex';
+
+const wiki = (await getCollection('wiki')).sort((a, b) => a.data.order - b.data.order);
+
+const groups = [
+  { key: 'foundations', label: 'Foundations' },
+  { key: 'index-theory', label: 'Index Theory' },
+  { key: 'connections', label: 'Connections' },
+  { key: 'people', label: 'People & History' },
+];
+
+const sectionLabels: Record<string, string> = Object.fromEntries(groups.map((g) => [g.key, g.label]));
+const bySection = (key: string) => wiki.filter((e) => e.data.section === key);
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const latest = posts.slice(0, 3);
+
+const formula = katex.renderToString('[M:N] \\in \\left\\{ 4\\cos^2\\!\\left(\\tfrac{\\pi}{n}\\right) :\\; n = 3,4,5,\\dots \\right\\} \\;\\cup\\; [4,\\infty]', {
+  displayMode: true,
+  throwOnError: false,
+});
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout>
+  <section class="hero">
+    <p class="label">A study atlas</p>
+    <h1>Von Neumann Algebras</h1>
+    <p class="tagline">
+      Factor by factor, a map of the noncommutative world — built one study session at a time.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn solid" href="/wiki/">Explore the wiki</a>
+      <a class="btn" href="/blog/">Read the ship's log</a>
+    </div>
+
+    <div class="formula-strip reveal">
+      {formula}
+      <p class="caption label">Jones index theorem — Lagrange's theorem for subfactors</p>
+    </div>
+  </section>
+
+  <section class="section shell-wide">
+    <div class="section-head">
+      <h2>The Wiki</h2>
+      <a href="/wiki/">All entries →</a>
+    </div>
+
+    {
+      groups.map((g) =>
+        bySection(g.key).length > 0 ? (
+          <div class="group">
+            <span class="label">{sectionLabels[g.key]}</span>
+            <div class="card-grid stagger">
+              {bySection(g.key).map((entry) => (
+                <a class="card reveal" href={`/wiki/${entry.id}/`}>
+                  <span class="label">{sectionLabels[entry.data.section]}</span>
+                  <h3>{entry.data.title}</h3>
+                  {entry.data.subtitle && <p>{entry.data.subtitle}</p>}
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : null
+      )
+    }
+  </section>
+
+  <section class="section shell-wide">
+    <div class="section-head">
+      <h2>From the Blog</h2>
+      <a href="/blog/">All posts →</a>
+    </div>
+    <div class="post-list stagger">
+      {
+        latest.map((post) => (
+          <a class="post-row reveal" href={`/blog/${post.id}/`}>
+            <div class="post-meta">
+              <span>{fmtDate(post.data.date)}</span>
+              {post.data.tags.map((t) => (
+                <span>{t}</span>
+              ))}
+            </div>
+            <h3>{post.data.title}</h3>
+            <p class="desc">{post.data.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

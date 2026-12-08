@@ -1,0 +1,59 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('wiki')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      prev: entries[i - 1] ?? null,
+      next: entries[i + 1] ?? null,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const sectionLabels: Record<string, string> = {
+  foundations: 'Foundations',
+  'index-theory': 'Index Theory',
+  connections: 'Connections',
+  people: 'People & History',
+};
+---
+
+<BaseLayout
+  title={`${entry.data.title} — Von Neumann Algebras: A Study Atlas`}
+  description={entry.data.subtitle ?? entry.data.title}
+  active="wiki"
+>
+  <article class="shell prose">
+    <p class="label kicker">
+      <a href="/wiki/" style="border-bottom: none; color: inherit;">Wiki</a>
+      · {sectionLabels[entry.data.section]}
+    </p>
+    <h1>{entry.data.title}</h1>
+    {entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}
+
+    <Content />
+
+    <div class="page-end">
+      {
+        prev ? (
+          <a href={`/wiki/${prev.id}/`}>← {prev.data.title}</a>
+        ) : (
+          <a href="/wiki/" style="visibility: hidden;">←</a>
+        )
+      }
+      {
+        next ? (
+          <a href={`/wiki/${next.id}/`}>{next.data.title} →</a>
+        ) : (
+          <a href="/wiki/" style="visibility: hidden;">→</a>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>

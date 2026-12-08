@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const wiki = (await getCollection('wiki')).sort((a, b) => a.data.order - b.data.order);
+
+const groups = [
+  { key: 'foundations', label: 'Foundations' },
+  { key: 'index-theory', label: 'Index Theory' },
+  { key: 'connections', label: 'Connections' },
+  { key: 'people', label: 'People & History' },
+];
+
+const sectionLabels: Record<string, string> = Object.fromEntries(groups.map((g) => [g.key, g.label]));
+---
+
+<BaseLayout
+  title="Wiki — Von Neumann Algebras: A Study Atlas"
+  description="All wiki entries of the study atlas: factors, subfactors, the Jones index, standard invariants and fusion categories."
+  active="wiki"
+>
+  <div class="shell-wide prose" style="padding-top: 4rem;">
+    <p class="label kicker">The wiki</p>
+    <h1 style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.2em;">Every entry, by theme</h1>
+    <p class="subtitle">The atlas proper — refined write-ups of what the blog records raw.</p>
+
+    {
+      groups.map((g) => {
+        const entries = wiki.filter((e) => e.data.section === g.key);
+        if (entries.length === 0) return null;
+        return (
+          <div class="group">
+            <span class="label">{sectionLabels[g.key]}</span>
+            <div class="card-grid stagger">
+              {entries.map((entry) => (
+                <a class="card reveal" href={`/wiki/${entry.id}/`}>
+                  <span class="label">{sectionLabels[entry.data.section]}</span>
+                  <h3>{entry.data.title}</h3>
+                  {entry.data.subtitle && <p>{entry.data.subtitle}</p>}
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</BaseLayout>

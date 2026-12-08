@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout
+  title={`${post.data.title} — Von Neumann Algebras: A Study Atlas`}
+  description={post.data.description}
+  active="blog"
+>
+  <article class="shell prose">
+    <p class="label kicker">
+      <a href="/blog/" style="border-bottom: none; color: inherit;">Blog</a>
+      · {fmtDate(post.data.date)}
+    </p>
+    <h1>{post.data.title}</h1>
+    <p class="subtitle">
+      {post.data.description}
+      <span style="display: block; margin-top: 1rem;">
+        {post.data.tags.map((t) => <a class="chip" href={`/blog/tags/${t}/`} style="margin-right: 0.4rem;">{t}</a>)}
+      </span>
+    </p>
+
+    <Content />
+
+    <div class="page-end">
+      <a href="/blog/">← All posts</a>
+      <a href="/wiki/">The wiki →</a>
+    </div>
+  </article>
+</BaseLayout>

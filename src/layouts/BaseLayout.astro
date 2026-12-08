@@ -1,0 +1,82 @@
+---
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/500.css';
+import '@fontsource/eb-garamond/600.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: 'wiki' | 'blog';
+}
+
+const {
+  title = 'Von Neumann Algebras — A Study Atlas',
+  description = 'A study atlas of von Neumann algebras, factors and subfactors — built one study session at a time.',
+  active,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a href="/" class="brand">
+          Von Neumann Algebras <span class="gold">·</span> A Study Atlas
+        </a>
+        <nav class="site-nav">
+          <a href="/wiki/" aria-current={active === 'wiki' ? 'page' : undefined}>Wiki</a>
+          <a href="/blog/" aria-current={active === 'blog' ? 'page' : undefined}>Blog</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p class="motto">
+        “The theory of operator algebras is geometry of noncommutative spaces.”
+      </p>
+      <p class="fine">A study atlas — maintained with Carol, one session at a time</p>
+    </footer>
+
+    <script>
+      // Reveal-on-scroll: elements with .reveal fade & rise into view.
+      const els = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        els.forEach((el, i) => {
+          el.style.setProperty('--i', String(i % 6));
+          io.observe(el);
+        });
+      } else {
+        els.forEach((el) => el.classList.add('in-view'));
+      }
+    </script>
+  </body>
+</html>

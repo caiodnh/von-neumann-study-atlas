@@ -1,0 +1,21 @@
+{
+  "name": "von-neumann-algebras-study-atlas",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A study atlas of von Neumann algebras, factors and subfactors — built one study session at a time.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/eb-garamond": "^5.2.5",
+    "@fontsource/inter": "^5.2.5",
+    "astro": "^5.7.0",
+    "katex": "^0.16.21",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "sharp": "^0.35.6"
+  }
+}
